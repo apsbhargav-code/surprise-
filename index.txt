@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Level 1</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+}
+
+#puzzle {
+    width: 300px;
+    height: 300px;
+    margin: 20px auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.tile {
+    width: 100px;
+    height: 100px;
+    background-image: url('photo.jpg');
+    background-size: 300px 300px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#finalMessage {
+    font-size: 22px;
+    color: white;
+    margin-top: 40px;
+    animation: fadeIn 2s ease-in-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<h1>Solve this to unlock your surprise 😌</h1>
+
+<div id="puzzle"></div>
+
+<button id="nextBtn" class="hidden" onclick="showMessage()">Next ❤️</button>
+
+<div id="finalMessage" class="hidden">
+✨ Congratulations for renewing the friendship ✨<br><br>
+Will you be my Valentine,<br>
+you ungrateful potato ♥️😘
+<br><br>
+<button onclick="alert('I knew it 😌❤️')">YES 💖</button>
+<button onclick="alert('Wrong answer. Try again 😈')">NO</button>
+</div>
+
+<script>
+const puzzle = document.getElementById("puzzle");
+const nextBtn = document.getElementById("nextBtn");
+let tiles = [];
+
+for (let i = 0; i < 9; i++) {
+    const tile = document.createElement("div");
+    tile.classList.add("tile");
+    tile.style.backgroundPosition = 
+        -(i % 3) * 100 + "px " + -Math.floor(i / 3) * 100 + "px";
+    tile.dataset.index = i;
+    tiles.push(tile);
+}
+
+tiles.sort(() => Math.random() - 0.5);
+tiles.forEach(tile => puzzle.appendChild(tile));
+
+function checkSolved() {
+    let solved = true;
+    const currentTiles = [...puzzle.children];
+    for (let i = 0; i < currentTiles.length; i++) {
+        if (currentTiles[i].dataset.index != i) {
+            solved = false;
+            break;
+        }
+    }
+    if (solved) {
+        nextBtn.classList.remove("hidden");
+    }
+}
+
+puzzle.addEventListener("click", function(e) {
+    if (!e.target.classList.contains("tile")) return;
+    const clickedIndex = [...puzzle.children].indexOf(e.target);
+    const randomSwap = Math.floor(Math.random() * 9);
+    puzzle.insertBefore(puzzle.children[randomSwap], puzzle.children[clickedIndex]);
+    checkSolved();
+});
+
+function showMessage() {
+    document.getElementById("puzzle").classList.add("hidden");
+    nextBtn.classList.add("hidden");
+    const message = document.getElementById("finalMessage");
+    message.classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
